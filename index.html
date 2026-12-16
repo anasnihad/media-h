@@ -187,6 +187,12 @@ dialog#editor::backdrop{background:rgba(3,5,12,.75);backdrop-filter:blur(4px)}
 .vinline{float:left;width:300px;margin:6px 28px 18px 0}
 @media(max-width:700px){.vinline{float:none;width:min(320px,100%);margin:10px auto 22px}}
 .src,.tags{clear:both}
+.ahero{position:relative;isolation:isolate;margin-top:10px;border-radius:26px;overflow:hidden;border:1px solid var(--line2);padding:clamp(26px,5vw,64px) clamp(20px,4vw,48px) clamp(26px,4vw,44px)}
+.ahero::before{content:"";position:absolute;inset:0;background:var(--hero) center 35%/cover;z-index:-2}
+.ahero::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(3,5,12,.96) 8%,rgba(3,5,12,.78) 55%,rgba(7,12,27,.5)),radial-gradient(600px 400px at 85% 30%,rgba(31,77,255,.35),transparent 70%);z-index:-1}
+.ahero h1{font-size:clamp(30px,4vw,52px)}
+.vwide{margin:26px 0 8px}.vwide figure{margin:0}.vwide .vframe video{aspect-ratio:16/9;object-fit:contain}.vwide figcaption,.pfig figcaption{font-size:13px;color:var(--mute);margin-top:10px;line-height:1.7;font-family:var(--h)}
+.pfig{margin:6px 0 24px}.pfig img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:18px;border:1px solid var(--line)}
 footer{border-top:1px solid var(--line);margin-top:30px;padding:36px 0 46px;color:var(--mute);font-size:14px}
 footer .wrap{display:flex;gap:28px;justify-content:space-between;flex-wrap:wrap;align-items:flex-start}
 footer nav{display:flex;gap:16px;flex-wrap:wrap}footer nav a:hover{color:var(--ink)}
@@ -211,7 +217,7 @@ footer nav{display:flex;gap:16px;flex-wrap:wrap}footer nav a:hover{color:var(--i
 <header class="mast"><div class="wrap">
  <a class="brand" href="#" aria-label="ميديا اتش، الصفحة الرئيسية"><svg style="filter:drop-shadow(0 0 10px rgba(61,123,255,.55))"><use href="#mark"/></svg><span><b>ميديا اتش</b><small>MEDIA H</small></span></a>
  <nav class="main" id="nav" aria-label="الأقسام">
-  <a href="#" data-r="">الرئيسية</a><a href="#cat-ai" data-r="cat-ai">ذكاء اصطناعي</a><a href="#cat-companies" data-r="cat-companies">شركات</a><a href="#cat-tools" data-r="cat-tools">أدوات وبرمجيات</a><a href="#cat-education" data-r="cat-education">تعليم</a><a href="#publisher" data-r="publisher">الناشر</a><a href="#identity" data-r="identity">الهوية</a>
+  <a href="#" data-r="">الرئيسية</a><a href="#cat-ai" data-r="cat-ai">ذكاء اصطناعي</a><a href="#cat-companies" data-r="cat-companies">شركات</a><a href="#cat-tools" data-r="cat-tools">أدوات وبرمجيات</a><a href="#cat-education" data-r="cat-education">تعليم</a><a href="#cat-media" data-r="cat-media">إعلام وحريات</a><a href="#publisher" data-r="publisher">الناشر</a><a href="#identity" data-r="identity">الهوية</a>
  </nav>
 </div></header>
 <div class="ticker"><div class="wrap"><span class="pill solid"><i></i>عاجل</span><div class="tk" id="tk"></div></div></div>
@@ -219,12 +225,68 @@ footer nav{display:flex;gap:16px;flex-wrap:wrap}footer nav a:hover{color:var(--i
 
 <footer><div class="wrap">
  <div><a class="brand" href="#"><svg><use href="#mark"/></svg><span><b>ميديا اتش</b><small>MEDIA H</small></span></a><p style="max-width:42ch;font-family:var(--b);line-height:1.9">موقع إخباري تقني مستقل يصدر من عمان، يقدم أخبار التقنية والذكاء الاصطناعي بلغة صحفية دقيقة ومصادر موثقة.</p></div>
- <nav aria-label="روابط"><a href="#cat-ai">ذكاء اصطناعي</a><a href="#cat-companies">شركات</a><a href="#cat-tools">أدوات وبرمجيات</a><a href="#cat-education">تعليم</a><a href="#publisher">عن الناشر</a><a href="#identity">الهوية البصرية</a></nav>
+ <nav aria-label="روابط"><a href="#cat-ai">ذكاء اصطناعي</a><a href="#cat-companies">شركات</a><a href="#cat-tools">أدوات وبرمجيات</a><a href="#cat-education">تعليم</a><a href="#cat-media">إعلام وحريات</a><a href="#publisher">عن الناشر</a><a href="#identity">الهوية البصرية</a></nav>
  <p style="width:100%;margin:0">© 2026 ميديا اتش. الناشر ورئيس التحرير: أنس نهاد أبو سنينة.</p>
 </div></footer>
 <script>
 {
 const ARTICLES = [
+{
+slug:"parliament-press", date:"16 كانون الأول 2026", vlayout:"wide", thumb:"v/p-press.jpg", hero:"v/n-parliament.jpg", cat:"media", type:"قصة إخبارية", time:"22:30",
+title:"مجلس النواب يمنع الصحفيين من التصوير",
+short:"مجلس النواب يمنع الصحفيين من التصوير",
+dek:"إجراءات تحت القبة تقيد الصحفيين بعشر دقائق تصوير قبل الجلسة",
+img:"v/press.jpg", video:"v/press.mp4", read:7,
+body:`
+<p class="lead"><b>عمان – ميديا اتش</b> – لطالما كانت الصحافة وسيلة لنقل الحدث وإيصال المعلومة إلى المواطن، إلا أن مهنة الصحافة تتعرض للخطر بسبب مضايقات يتعرض لها الصحفيون داخل مجلس النواب. فهل انتهى زمن السلطة الرابعة؟</p>
+<h2>عين المواطن تحت القبة</h2>
+<p>منذ عقود يحضر الصحفيون جلسات مجلس النواب لينقلوا إلى المواطنين ما يجري تحت القبة: القوانين التي تناقش وتقر، والقرارات التي تمس حياتهم اليومية وتؤثر في المجتمع، ومواقف النواب الذين انتخبوهم من كل قضية.</p>
+<p>ولا تقف التغطية عند الجلسات العامة، بل تمتد إلى اللجان النيابية التي تدرس مشاريع القوانين وتستمع إلى الوزراء والمسؤولين، وفيها يتشكل جزء كبير من القرار التشريعي قبل أن يصل إلى القبة.</p>
+<p>وأدت الكاميرا إلى جانب ذلك دورا رقابيا، فرصدت أخطاء وتصرفات فردية صدرت عن بعض النواب خلال الجلسات، ووضعتها أمام الرأي العام. ويستند هذا الدور إلى علنية جلسات مجلس النواب التي نص عليها الدستور الأردني والنظام الداخلي.</p>
+<p>وليست هذه المرة الأولى التي يقيد فيها المجلس التصوير. ففي شباط/فبراير 2018 قرر المكتب التنفيذي للمجلس السماح للمصورين بالبقاء تحت القبة خمس دقائق فقط عند بدء الجلسة، وحصر التغطية في شرفة الصحفيين.</p>
+<h2>ماذا قرر المجلس؟</h2>
+<figure class="pfig"><img src="v/n-parliament.jpg" alt="مبنى مجلس النواب في عمان" loading="lazy"><figcaption>مبنى مجلس النواب في عمان.</figcaption></figure>
+<p>أصدر مجلس النواب مطلع كانون الأول/ديسمبر الجاري قرارا بتخصيص عشر دقائق للإعلاميين قبل بدء الجلسة للتصوير تحت القبة، على أن تستكمل التغطية من شرفات المجلس. وشملت الإجراءات منع تصوير الفيديو تحت القبة والاكتفاء بالصور الثابتة، كما شملت تفعيل قرار مجلس نقابة الصحفيين باقتصار دخول المجلس على حاملي عضوية النقابة.</p>
+<p>وقال رئيس مجلس النواب إبراهيم الطراونة إن إيقاف تصوير الصحفيين تحت القبة «إجراء تنظيمي وليس لغاية المنع». وأضاف: «لا يمكن إلا أن نحترم الصحفيين ونقدرهم، وكل الشرفات والقبة مفتوحة لهم».</p>
+<p>وقال النائب الأول لرئيس المجلس آية الله فريحات إن المكتب الدائم قرر السماح للصحفيين بدخول القبة قبل بدء الجلسات بعشر دقائق بهدف التصوير. وأضاف أن أي صحفي يتعرض للمنع من التغطية يمكنه مراجعته شخصيا، وأنه سيتولى فتح المجال أمامه لممارسة عمله. ودعا الصحافة إلى التركيز على القضايا التي تهم المواطنين ودور النائب في التشريع، بدلا من الانشغال بالمشادات الجانبية بين النواب.</p>
+<p>وشهدت جلسة المجلس يوم الاثنين 7 كانون الأول/ديسمبر جدلا نيابيا حول هذه الإجراءات. وانتقد النائب رائد رباع تصريحات فريحات، وقال إنها تساوي بين الصحفيين الملتزمين والمخالفين.</p>
+<p>وقال النائب حسين العموش، وهو صحفي سابق: «الصحفي هو حامل مشعل الحرية وحلقة وصل بين مجلس النواب والمواطن الأردني». وأضاف أن النائب الذي يخطئ يتحمل مسؤولية خطئه، لكن «لا يجوز تجفيف البحر من أجل اصطياد السمك».</p>
+<p>ودعا النائب مجحم الصقور في جلسة الأربعاء 9 كانون الأول/ديسمبر إلى فتح الشرفات أمام الصحفيين والمصورين، لا سيما الشرفة الواقعة خلف مقاعد الحكومة. وقال إنه لم يشهد تقييدا لحرية الصحفيين والمصورين بهذه الطريقة منذ دخوله المجلس عام 1996.</p>
+<p>وفي رده على النواب، قال فريحات إن تعميما سابقا لمجلس الوزراء يمنع دوائر الدولة من التعامل مع الصحفيين غير الأعضاء في النقابة، وإن النقابة طالبت المجلس بقصر التغطية على المؤسسات المرخصة والصحفيين المسجلين لديها. وأكد أن الإجراءات «تأتي في إطار تنظيم العمل الصحفي، لا منعه»، وأن التسهيلات الممنوحة للصحفيين داخل المجلس لا توجد في أي برلمان آخر في العالم.</p>
+<h2>صدى الشعب: طاولة للبحث عن حلول</h2>
+<figure class="pfig"><img src="v/n-meeting.jpg" alt="اجتماع الصحفيين في صحيفة صدى الشعب" loading="lazy"><figcaption>جانب من اجتماع الصحفيين في صحيفة صدى الشعب.</figcaption></figure>
+<p>وعلى وقع هذه الإجراءات، عقدت صحيفة صدى الشعب اجتماعا للصحفيين الذين يغطون المجلس، لمناقشة واقع التغطية البرلمانية وطرح حلول لها.</p>
+<h2>إسلام عزام: «أقرب إلى التضييق»</h2>
+<figure class="pfig"><img src="v/n-islam.jpg" alt="الصحفي إسلام عزام" loading="lazy"><figcaption>الصحفي ومدير التحرير في عمان جو الإخبارية إسلام عزام.</figcaption></figure>
+<p>قال الصحفي ومدير التحرير في عمان جو الإخبارية إسلام عزام: «ما يتعرض له الصحفيون في مجلس النواب أقرب إلى التضييق. صرح المجلس بأنها إجراءات تنظيمية، لكن التنظيم لا يكون على حساب حرية الصحفي».</p>
+<p>وأضاف: «نحن صحفيون نغطي مجلس النواب، ومن حقنا نقل الصورة كاملة وواقعية دون استثناء مصوري الفيديو. نحن اليوم في زمن الإعلام الرقمي وصحافة الهاتف المحمول، ولا يجوز استثناء هؤلاء الخريجين لتقييد الصحفي».</p>
+<p>وأشار عزام إلى أن أغلب الصحفيين الذين يغطون المجلس من الشباب خريجي الإعلام الرقمي، وأن الهاتف المحمول أداتهم في العمل.</p>
+<h2>هبة عبد الهادي: «لماذا أوضع في خانة واحدة؟»</h2>
+<figure class="pfig"><img src="v/n-heba.jpg" alt="الصحفية هبة عبد الهادي" loading="lazy"><figcaption>الصحفية والمقدمة والمراسلة الميدانية في الدار الإخبارية هبة عبد الهادي.</figcaption></figure>
+<p>وقالت الصحفية والمقدمة والمراسلة الميدانية في الدار الإخبارية هبة عبد الهادي: «أنا مع قرار المكتب الدائم، لكن أن يقيد الصحفي الذي يخطئ على الصعيد الشخصي، لا أن يعمم القرار على جميع الصحفيين».</p>
+<p>وأضافت: «أمارس مهنتي بمهنية، وأقوم بدوري الرقابي على مجلس النواب بوصفي جزءا من السلطة الرابعة، فلماذا أوضع في خانة واحدة مع من يرتكبون أخطاء أو سلوكيات أخرى؟ أنا مع القرار، ولكن مع وضع حدود واضحة».</p>
+<h2>عدي أبو مرخية: «تضييق حسب المزاج»</h2>
+<figure class="pfig"><img src="v/n-odai.jpg" alt="الصحفي عدي أبو مرخية" loading="lazy"><figcaption>الصحفي والمقدم والمراسل في راصد الإخبارية عدي أبو مرخية.</figcaption></figure>
+<p>وقال الصحفي والمقدم والمراسل في راصد الإخبارية عدي أبو مرخية: «نحن المعنيون بمجلس النواب، والمسألة ليست قانونا عاما يقيد حرية الصحافة داخل المجلس. يذهب رئيس ويأتي رئيس، وكل واحد يضع القواعد على مزاجه».</p>
+<p>وأضاف: «نتعرض اليوم لتضييق على الحريات حسب المزاج العام، لا حسب قانون موحد يسيرون عليه وفق النظام الداخلي».</p>
+<p>وقال أبو مرخية: «إن القرارات تضيق على النواب أنفسهم لا على الصحفيين وحدهم، لأن منع التصوير يعني ألا يظهر النائب وهو يتحدث داخل اللجان، ووصف ذلك بـالتكتيم الكامل».</p>
+<h2>احتجاج ومقاطعة وبيان النقابة</h2>
+<p>نظم صحفيون يغطون البرلمان وقفة احتجاجية داخل المجلس رفضا لقرار منعهم من التصوير وتقييد حركتهم في أروقته، وطالبوا بالتراجع عنه.</p>
+<p>ولوح صحفيون ومؤسسات إعلامية بالتصعيد، وصولا إلى مقاطعة أخبار المجلس وتغطية جلساته، وهو ما قد يعزل النواب عن ناخبيهم الذين لن يصلهم ما يجري تحت القبة.</p>
+<p>وردت نقابة الصحفيين، فأصدرت بيانا أعربت فيه عن أسفها لما صدر عن أحد النواب خلال جلسة للمجلس من وصف للإعلام بـ«الخسيس»، وجددت رفضها لأي إساءة تطال الصحفيين والإعلاميين، مؤكدة ضرورة احترام دورهم وحقهم في ممارسة عملهم بحرية ومهنية.</p>
+`,
+sources:[
+["عمون: مصدر نيابي: 10 دقائق للتصوير تحت القبة والشرفات مفتوحة طيلة الجلسة","https://www.ammonnews.net/article/1049933"],
+["الشعب نيوز: تفعيل قرار اقتصار دخول المجلس على أعضاء النقابة","https://shaabnews.co/?p=214629"],
+["سواليف: جدل نيابي حول تنظيم وجود الصحفيين تحت القبة","https://sawaleif.com/%D8%AC%D8%AF%D9%84-%D9%86%D9%8A%D8%A7%D8%A8%D9%8A-%D8%AD%D9%88%D9%84-%D8%AA%D9%86%D8%B8%D9%8A%D9%85-%D9%88%D8%AC%D9%88%D8%AF-%D8%A7%D9%84%D8%B5%D8%AD%D9%81%D9%8A%D9%8A%D9%86-%D8%AA%D8%AD%D8%AA-%D8%A7-1131097/"],
+["عمون: الصقور: مجلس النواب لم يشهد تضييقا على الصحفيين كهذا من قبل","https://www.ammonnews.net/article/1051321"],
+["جو 24: نقابة الصحفيين تستنكر وصف الإعلام بالخسيس تحت قبة البرلمان","https://jo24.net/article/585498"],
+["القدس العربي: أزمة بين الصحافيين والبرلمان في الأردن",""],
+["جوردان تايمز: تعليمات 2018 لتغطية جلسات المجلس","https://jordantimes.com/node/303486"],
+["الجزيرة نت: تدابير ببرلمان الأردن.. هل تخنق الصحفيين؟ (2018)","https://www.aljazeera.net/news/2018/2/14/%d8%aa%d8%af%d8%a7%d8%a8%d9%8a%d8%b1-%d8%a8%d8%a8%d8%b1%d9%84%d9%85%d8%a7%d9%86-%d8%a7%d9%84%d8%a3%d8%b1%d8%af%d9%86-%d9%87%d9%84-%d8%aa%d8%ae%d9%86%d9%82"]
+],
+tags:["مجلس النواب","حرية الصحافة","نقابة الصحفيين","الأردن"]
+},
 {
 slug:"nvidia-huang", vlayout:"top", thumb:"v/p-nvidia.jpg", cat:"companies", type:"قصة إخبارية", time:"10:15",
 title:"انهيار أسهم إنفيديا واستقالة رئيسها بعد فضيحة «جاسوسة صينية»",
@@ -388,7 +450,7 @@ tags:["غوغل","Gemini","طلبة","تعليم"]
 ];
 
 const SITE="https://anasnihad.github.io/media-h/";
-const CATS={ai:"ذكاء اصطناعي",companies:"شركات",tools:"أدوات وبرمجيات",education:"تعليم"};
+const CATS={ai:"ذكاء اصطناعي",companies:"شركات",tools:"أدوات وبرمجيات",education:"تعليم",media:"إعلام وحريات"};
 const TYPES=["خبر","تقرير","مقال"];
 const AUTHOR="أنس نهاد أبو سنينة";
 const BASE=ARTICLES.map(a=>({...a}));
@@ -445,10 +507,11 @@ function article(a){
  let bodyHtml=body;
  if(lay==="inline"){const parts=body.split("</p>");const at=Math.min(2,parts.length-1);bodyHtml=parts.slice(0,at).join("</p>")+"</p>"+`<figure class="vinline"><div class="vframe">${vEl}</div>${cap}</figure>`+parts.slice(at).join("</p>")}
  return `<div class="wrap"><div class="crumb"><a href="#">الرئيسية</a><span>›</span><a href="#cat-${a.cat}">${esc(CATS[a.cat])}</a><span>›</span><span>${esc(a.type)}</span></div>
- <header class="ah"><span class="pill"><i></i>${esc(CATS[a.cat])} · ${esc(a.type)}</span><h1>${esc(a.title)}</h1><p class="dek">${esc(a.dek)}</p>${by(a)}
+ <header class="ah${a.hero?" ahero":""}"${a.hero?` style="--hero:url('${esc(a.hero)}')"`:""}><span class="pill"><i></i>${esc(CATS[a.cat])} · ${esc(a.type)}</span><h1>${esc(a.title)}</h1><p class="dek">${esc(a.dek)}</p>${by(a)}
   <div class="share"><button class="btn" type="button" id="copy">نسخ رابط الخبر<span>⧉</span></button><input id="perma" readonly value="${esc(url)}" aria-label="رابط الخبر">${OWNER?`<button class="btn" type="button" data-edit="${a.slug}">تعديل الخبر<span>✎</span></button>`:""}</div></header>
+ ${lay==="wide"?`<section class="vwide"><figure><div class="vframe">${vEl}</div>${cap}</figure></section>`:""}
  ${lay==="top"?`<section class="vtop" style="--bgimg:url('${esc(imgOf(a))}')"><figure><div class="vframe">${vEl}</div>${cap}</figure></section>`:""}
- <div class="agrid${lay==="side"?"":" solo"}"><article class="body">${lay==="top"?"":`<figure class="thumbfig"><img src="${esc(imgOf(a))}" alt=""></figure>`}${bodyHtml}
+ <div class="agrid${lay==="side"?"":" solo"}"><article class="body">${lay==="top"||lay==="wide"?"":`<figure class="thumbfig"><img src="${esc(imgOf(a))}" alt=""></figure>`}${bodyHtml}
   <div class="tags">${(a.tags||[]).map(t=>`<span class="pill">${esc(t)}</span>`).join("")}</div>
   ${(a.sources||[]).length?`<section class="src"><h3>المصادر</h3><ol>${a.sources.map(s=>safeUrl(s[1])?`<li><a href="${esc(s[1])}" target="_blank" rel="noopener">${esc(s[0]||s[1])}</a></li>`:`<li>${esc(s[0])}</li>`).join("")}</ol></section>`:""}</article>
   ${lay==="side"?`<figure class="vbox" style="margin:0"><div class="vframe">${vEl}</div>${cap}</figure>`:""}</div></div>
